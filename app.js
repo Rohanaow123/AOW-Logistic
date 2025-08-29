@@ -2,18 +2,16 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
-const connectDB = require('./config/database.js');
 const env = require('./config/env.js');
 const errorHandler = require('./middleware/errorHandler');
 
 // Import routes
 const shipmentRoutes = require('./routes/shipmentRoutes');
+const customerRoutes = require('./routes/customerRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 // Initialize Express app
 const app = express();
-
-// Connect to database
-connectDB();
 
 // Middleware
 app.use(helmet());
@@ -24,6 +22,8 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/api/shipments', shipmentRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {

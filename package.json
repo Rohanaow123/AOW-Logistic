@@ -4,10 +4,17 @@
   "description": "Shipping management system with Node.js and Express",
   "main": "app.js",
   "scripts": {
+    "dev": "nodemon app.js",
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "prisma:generate": "prisma generate",
+    "prisma:dbpush": "prisma db push",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "init:db": "node scripts/initDB.js",
+    "setup": "npm run prisma:generate && npm run prisma:dbpush && npm run init:db"
   },
   "dependencies": {
+    "@prisma/client": "^6.15.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "csv-parse": "^5.4.0",
@@ -18,7 +25,8 @@
     "mongodb": "^6.19.0",
     "mongoose": "^7.5.0",
     "morgan": "^1.10.0",
-    "multer": "^1.4.5-lts.1"
+    "multer": "^1.4.5-lts.1",
+    "prisma": "^6.15.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

@@ -6,18 +6,16 @@ module.exports = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   
   // Database
-  DATABASE_CLIENT: process.env.DATABASE_CLIENT || 'mongodb',
   DATABASE_URL: process.env.DATABASE_URL,
-  DATABASE_HOST: process.env.DATABASE_HOST || 'localhost',
-  DATABASE_PORT: process.env.DATABASE_PORT || 27017,
-  DATABASE_NAME: process.env.DATABASE_NAME || 'shipping_db',
-  DATABASE_USERNAME: process.env.DATABASE_USERNAME,
-  DATABASE_PASSWORD: process.env.DATABASE_PASSWORD,
   
   // JWT
-  JWT_SECRET: process.env.JWT_SECRET || 'your-secret-key',
-  API_TOKEN_SALT: process.env.API_TOKEN_SALT,
-  TRANSFER_TOKEN_SALT: process.env.TRANSFER_TOKEN_SALT,
+  JWT_SECRET: process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-in-production',
+  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
+  
+  // Admin
+  ADMIN_USERNAME: process.env.ADMIN_USERNAME || 'admin',
+  ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@example.com',
+  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'admin123',
   
   // Feature flags
   FLAG_NPS: process.env.FLAG_NPS !== 'false',
